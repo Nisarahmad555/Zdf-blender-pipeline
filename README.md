@@ -6,7 +6,7 @@ One Python script builds a ready-to-animate 9:16 Blender scene with cameras, lig
 
 > **Status:** early public release. The template builder is usable, but expect the workflow, defaults, and documentation to evolve as more productions test it.
 
-## What the script builds
+<h2>Preview</h2><p><img src="assets/screenshots/01_clean_daylight.jpg" alt="Clean Daylight" width="200"> <img src="assets/screenshots/02_blue_void.jpg" alt="Blue Void" width="200"> <img src="assets/screenshots/03_macro_internal.jpg" alt="Macro Internal" width="200"> <img src="assets/screenshots/04_red_glow_callout.jpg" alt="Red Glow Callout" width="200"></p><p><a href="assets/demo-24s.mp4">Watch the 24-second demo</a> · <a href="examples/ZDF_Master_Template_example.blend">Download the example template</a></p><h2>What the script builds</h2>
 
 Running `scripts/build_zdf_master_template.py` creates:
 
