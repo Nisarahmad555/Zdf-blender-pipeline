@@ -7,7 +7,7 @@ materials/worlds).
 
 Run inside Blender 5.3.1 (Scripting tab -> Open -> Run Script)
 or headless via CLI:
-    blender --background --python build_zdf_master_template.py
+    blender --background --python build_zdf_master_template.py -- --output Master_Template_v1.blend
 
 What it builds automatically:
   1. 1080x1920 (9:16) vertical scene @ 30 fps with Motion Blur & AgX Medium High Contrast
@@ -19,10 +19,15 @@ What it builds automatically:
   7. Blender 5.3.1 Compositor Node Group (Fog Glow bloom + subtle lens dispersion -> Group Output + Viewer)
 """
 
+import argparse
 import math
 import os
+import sys
+
 import bpy
 from mathutils import Vector
+
+__version__ = "0.1.0"
 
 # Optional: Set a file path to auto-save the generated .blend file
 # (e.g. r"C:/ZDF_Studio/00_MASTER_TEMPLATE/ZDF_Master_Template_v1.blend").
@@ -582,7 +587,26 @@ def build_compositor():
 # Main Entrypoint
 # ---------------------------------------------------------------------------
 
-def main():
+def parse_args():
+    """Parse script arguments passed after Blender's ``--`` separator."""
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser(
+        description="Build a vertical 9:16 Blender explainer template."
+    )
+    parser.add_argument(
+        "--output",
+        metavar="PATH",
+        help="Save the generated template to this .blend file path.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    return parser.parse_args(argv)
+
+
+def main(output_path=None):
     clear_scene()
     configure_scene_and_render()
     cols = build_collections()
@@ -593,13 +617,15 @@ def main():
     build_boolean_cutter(cols["cutters"])
     build_compositor()
 
-    if AUTO_SAVE_PATH:
-        os.makedirs(os.path.dirname(os.path.abspath(AUTO_SAVE_PATH)), exist_ok=True)
-        bpy.ops.wm.save_as_mainfile(filepath=AUTO_SAVE_PATH)
-        print(f"[ZDF Template] Saved Blender {bpy.app.version_string} template to: {AUTO_SAVE_PATH}")
+    save_path = output_path or AUTO_SAVE_PATH
+    if save_path:
+        save_path = os.path.abspath(os.path.expanduser(save_path))
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        bpy.ops.wm.save_as_mainfile(filepath=save_path)
+        print(f"[ZDF Template] Saved Blender {bpy.app.version_string} template to: {save_path}")
     else:
         print(f"[ZDF Template] Master 9:16 template built for Blender {bpy.app.version_string}! Save as ZDF_Master_Template_v1.blend.")
 
 
 if __name__ == "__main__":
-    main()
+    main(parse_args().output)

@@ -1,1 +1,28 @@
+# Blender
+*.blend1
+*.blend2
+*.blend@
+.blender/
 
+# Rendered output
+renders/
+render/
+output/
+*.exr
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log

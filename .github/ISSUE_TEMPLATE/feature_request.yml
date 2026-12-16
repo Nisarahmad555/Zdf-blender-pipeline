@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to the template, workflow, or documentation
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the production problem or missing capability.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the change you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Mention any workaround you use now.
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples or references
+      description: Add links, screenshots, or example files where helpful.
