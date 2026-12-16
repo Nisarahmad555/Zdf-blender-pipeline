@@ -9,7 +9,6 @@ All notable changes to this project will be documented in this file.
 - Full README with requirements, quick-start instructions, workflow overview, and roadmap
 - Contribution guide
 - GitHub issue and pull-request templates
-- Python syntax-check workflow
 - `--output` command-line option for saving the generated template when running Blender headlessly
 - `--help` command-line option for the template builder
 
