@@ -339,7 +339,7 @@ def build_lighting_presets(cols):
     add_area_light("RIM_Void_Edge", cols["light_void"], (-1.8, 1.8, 2.0), (0, 0, 0.5), 140.0, (1.2, 1.2), (0.85, 0.93, 1.0), 65.0)
 
     bpy.ops.mesh.primitive_plane_add(size=12.0, location=(0.0, 0.0, 0.0))
-    catcher = bpy.context.active_object
+    catcher = bpy.context.view_layer.objects.active
     catcher.name = "ShadowCatcher_Floor"
     catcher.is_shadow_catcher = True
     link_to_collection(catcher, cols["light_void"])
@@ -493,7 +493,7 @@ def build_signature_shaders():
 
 def build_boolean_cutter(cutter_col):
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0.5, 0.0, 1.35))
-    cutter = bpy.context.active_object
+    cutter = bpy.context.view_layer.objects.active
     cutter.name = "CUTTER_CrossSection_Box"
     cutter.display_type = "WIRE"
     cutter.hide_render = True
